@@ -1,0 +1,78 @@
+name: Publicar MedSet Web
+
+# Arma la versión web de MedSet desde el repositorio del grupo y la publica
+# en GitHub Pages: https://jdswe.github.io/medset/
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"   # todos los días, para tomar los últimos cambios del grupo
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  REPO_MEDSET: agustinstacul72-alt/proyecto_matematica_discreta
+
+jobs:
+  build:
+    name: Armar la web
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar MedSet (rama main)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.REPO_MEDSET }}
+          ref: main
+          path: medset
+
+      - name: Usar la rama web mientras main no tenga la versión web
+        run: |
+          if [ ! -f medset/web/pom.xml ]; then
+            git -C medset fetch --depth 1 origin web
+            git -C medset checkout FETCH_HEAD
+          fi
+          echo "Commit publicado: $(git -C medset rev-parse --short HEAD)"
+
+      - name: Instalar Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: medset/**/pom.xml
+
+      # La web usa las mismas clases que la app de escritorio: si las pruebas
+      # fallan, no se publica.
+      - name: Pruebas de la lógica compartida
+        working-directory: medset
+        run: bash ./mvnw --batch-mode --no-transfer-progress test
+
+      - name: Compilar la web con TeaVM
+        working-directory: medset
+        run: bash ./mvnw --batch-mode --no-transfer-progress -f web/pom.xml package
+
+      - name: Subir el sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: medset/web/target/sitio
+
+  deploy:
+    name: Publicar en GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
