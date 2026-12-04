@@ -434,10 +434,9 @@ tr.atendido td { opacity: .55; }
   .app { grid-template-columns: 1fr; }
   .lateral {
     position: fixed; inset: 0 auto 0 0; width: 260px; z-index: 20; transform: translateX(-100%);
-    visibility: hidden;
-    transition: transform .25s ease, visibility .25s;
+    transition: transform .25s ease;
   }
-  .app.menu-abierto .lateral { transform: none; visibility: visible; box-shadow: 0 0 40px rgba(0, 0, 0, .4); }
+  .app.menu-abierto .lateral { transform: none; box-shadow: 0 0 40px rgba(0, 0, 0, .4); }
   .velo { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 10; }
   .app.menu-abierto .velo { display: block; }
   .menu-boton { display: block; }
