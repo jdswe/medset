@@ -1,14 +1,12 @@
-# MedSet Web
+# MedSet Web · Cálculo I
 
-Versión web de **MedSet**, el proyecto final de Matemáticas Discretas (Grupo 6, Jala University).
+MedSet simula la capacidad de una sala de urgencias y muestra cómo aplicar derivadas al análisis de la ocupación. Proyecto académico de Jala University.
 
-👉 **https://jdswe.github.io/medset/**
+- [Abrir MedSet Web](https://jdswe.github.io/medset/)
+- [Descargar MedSet para Windows o Linux](https://github.com/jdswe/medset/releases/latest)
 
-El código está en el repositorio del grupo:
-[agustinstacul72-alt/proyecto_matematica_discreta](https://github.com/agustinstacul72-alt/proyecto_matematica_discreta).
-Este repositorio solo publica la web: el workflow
-[`publicar.yml`](.github/workflows/publicar.yml) baja ese código, corre las
-pruebas, compila la web con TeaVM y la sube a GitHub Pages.
+## Probar localmente
 
-La web se actualiza sola todos los días. Para actualizarla al momento:
-**Actions → Publicar MedSet Web → Run workflow**.
+Desde esta carpeta, ejecuta `python3 -m http.server 8000` y abre [MedSet en localhost](http://localhost:8000/).
+
+En Windows, extrae el ZIP y abre `MedSet.exe`. En Linux, extrae el archivo TAR.GZ y ejecuta `MedSet/bin/MedSet`.
