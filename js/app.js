@@ -198,7 +198,10 @@ function mostrar(nombre) {
 function construirLateral() {
   const contador = h('span.nav-contador', { texto: '0' });
   registro.alCambiar(() => { contador.textContent = registro.enEspera(); });
-  const item = (pantalla, nombre, extra) => h('a.nav-item', { href: `#${pantalla}`, 'data-pantalla': pantalla },
+  const item = (pantalla, nombre, extra) => h('a.nav-item', {
+    href: `#${pantalla}`, 'data-pantalla': pantalla,
+    onclick: () => document.getElementById('app').classList.remove('menu-abierto'),
+  },
     iconoNav(pantalla), h('span', { texto: nombre }), extra && h('span.extra', extra));
 
   const oscuro = h('button.segmento', { type: 'button', texto: 'Oscuro' });
